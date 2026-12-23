@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/hero-section"
 import { TrackedProductLink } from "@/components/tracked-product-link"
 import { TrackedProductImageLink } from "@/components/tracked-product-image-link"
 import { ProductCardImage } from "@/components/product-card-image"
+import { SiteFooter } from "@/components/site-footer"
 
 export default function Home() {
   return (
@@ -145,6 +146,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <SiteFooter />
       </main>
     </div>
   )
