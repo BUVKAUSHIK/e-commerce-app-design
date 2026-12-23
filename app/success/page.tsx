@@ -2,11 +2,21 @@ import Link from "next/link"
 import { CheckCircle2, Mail, ArrowRight, ShoppingBag } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SuccessAnalytics } from "@/components/success-analytics"
+import { OpenAIOrderEvent } from "@/components/openai-order-event"
+import { getPaidOrder } from "@/lib/paid-order"
 
-export default function SuccessPage() {
+interface SuccessPageProps {
+  searchParams: Promise<{ session_id?: string | string[] }>
+}
+
+export default async function SuccessPage({ searchParams }: SuccessPageProps) {
+  const { session_id: sessionId } = await searchParams
+  const order = await getPaidOrder(typeof sessionId === "string" ? sessionId : undefined)
+
   return (
     <div className="h-screen w-screen overflow-hidden bg-background flex flex-col">
       <SuccessAnalytics />
+      {order && <OpenAIOrderEvent order={order} />}
       {/* Header */}
       <header className="flex items-center justify-between px-6 lg:px-10 h-16 border-b border-border bg-card/50 backdrop-blur-sm flex-shrink-0">
         <Link href="/" className="flex items-center gap-3">
