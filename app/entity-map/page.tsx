@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: "NovaTech Store, its product categories and its products, and how they relate to each other.",
 }
 
+const realProfiles = socialProfiles.filter((profile) => !profile.isTest)
 const categories = [...new Set(products.map((product) => product.category))]
 
 const structuredData = {
@@ -22,7 +23,7 @@ const structuredData = {
       name: "NovaTech Store",
       alternateName: "NovaTech",
       url: siteUrl,
-      ...(socialProfiles.length > 0 && { sameAs: socialProfiles.map((profile) => profile.url) }),
+      ...(realProfiles.length > 0 && { sameAs: realProfiles.map((profile) => profile.url) }),
     },
     ...products.map((product) => ({
       "@type": "Product",
