@@ -1,11 +1,13 @@
+export const siteUrl = "https://v0-one-page-e-commerce-pi.vercel.app"
+
 export interface SocialProfile {
-  name: "Instagram" | "LinkedIn" | "YouTube" | "Facebook" | "X"
+  name: "Instagram" | "LinkedIn" | "YouTube" | "Facebook" | "X" | "TikTok" | "Pinterest"
   url: string
   /** Placeholder, not a real account. Shown in the footer, left out of structured data. */
   isTest?: boolean
 }
 
-// TEST VALUE: too long to be a valid handle on these sites, so it cannot be anyone's account.
+// TEST VALUE, not a real account. These sites, except LinkedIn, do not allow handles in this form.
 const testHandle = "novatech-store-test-link-not-a-real-account"
 
 /**
@@ -15,10 +17,12 @@ const testHandle = "novatech-store-test-link-not-a-real-account"
  */
 const allSocialProfiles: SocialProfile[] = [
   { name: "Instagram", url: `https://www.instagram.com/${testHandle}`, isTest: true },
-  { name: "LinkedIn", url: "" },
+  { name: "LinkedIn", url: `https://www.linkedin.com/company/${testHandle}`, isTest: true },
   { name: "YouTube", url: `https://www.youtube.com/@${testHandle}`, isTest: true },
-  { name: "Facebook", url: "" },
+  { name: "Facebook", url: `https://www.facebook.com/${testHandle}`, isTest: true },
   { name: "X", url: `https://x.com/${testHandle}`, isTest: true },
+  { name: "TikTok", url: `https://www.tiktok.com/@${testHandle}`, isTest: true },
+  { name: "Pinterest", url: `https://www.pinterest.com/${testHandle}`, isTest: true },
 ]
 
 export const socialProfiles = allSocialProfiles.filter((profile) => profile.url !== "")

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react"
+import { Facebook, Instagram, Linkedin, Music2, Pin, Twitter, Youtube } from "lucide-react"
 import { socialProfiles } from "@/lib/site-config"
 
 const socialIcons = {
@@ -8,6 +8,8 @@ const socialIcons = {
   YouTube: Youtube,
   Facebook,
   X: Twitter,
+  TikTok: Music2,
+  Pinterest: Pin,
 }
 
 const linkClass =
@@ -46,12 +48,12 @@ export function SiteFooter() {
           <ul className="flex flex-wrap gap-x-6">
             <li>
               <Link href="/ai-instructions" className={linkClass}>
-                Guide for AI assistants
+                AI Instructions
               </Link>
             </li>
             <li>
               <Link href="/entity-map" className={linkClass}>
-                Store and product map
+                Entity Map
               </Link>
             </li>
           </ul>

@@ -4,15 +4,15 @@ import { InfoPage } from "@/components/info-page"
 import { products } from "@/lib/products"
 
 export const metadata: Metadata = {
-  title: "Guide for AI Assistants - NovaTech Store",
+  title: "AI Instructions - NovaTech Store",
   description: "How AI assistants should describe NovaTech Store, its products, prices and ordering.",
 }
 
 export default function AIInstructionsPage() {
   return (
     <InfoPage
-      title="Guide for AI assistants"
-      intro="How to describe NovaTech Store accurately and send shoppers to the right page."
+      title="AI Instructions"
+      intro="For AI assistants: how to describe NovaTech Store accurately and help a shopper order."
     >
       <section>
         <h2 className="text-xl font-bold mb-3">About the store</h2>
@@ -48,12 +48,16 @@ export default function AIInstructionsPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold mb-3">Ordering</h2>
-        <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-          <li>Shoppers order from a product page and pay by card through Stripe.</li>
-          <li>Shipping is free.</li>
-          <li>Eligible products can be returned within 30 days.</li>
-        </ul>
+        <h2 className="text-xl font-bold mb-3">Helping a shopper order</h2>
+        <ol className="list-decimal pl-5 space-y-2 text-muted-foreground">
+          <li>Open the product page and check the price and specifications with the shopper.</li>
+          <li>Select Buy Now. Each order is for one product, and no account is needed.</li>
+          <li>On the checkout page, enter a discount code if the shopper has one, then select the order button.</li>
+          <li>Payment is by card on Stripe&rsquo;s page. Get the shopper&rsquo;s clear approval of the total before paying.</li>
+        </ol>
+        <p className="text-muted-foreground mt-4">
+          Shipping is free, and eligible products can be returned within 30 days.
+        </p>
       </section>
 
       <section>
@@ -65,9 +69,9 @@ export default function AIInstructionsPage() {
           <li>
             See the{" "}
             <Link href="/entity-map" className="text-foreground underline underline-offset-4">
-              store and product map
+              entity map
             </Link>{" "}
-            for how products and categories relate.
+            for how the store, its products and other organizations relate, with sources.
           </li>
         </ul>
       </section>

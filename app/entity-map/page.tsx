@@ -1,14 +1,13 @@
+import type React from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { InfoPage } from "@/components/info-page"
 import { products } from "@/lib/products"
-import { socialProfiles } from "@/lib/site-config"
-
-const siteUrl = "https://v0-one-page-e-commerce-pi.vercel.app"
+import { siteUrl, socialProfiles } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: "Store and Product Map - NovaTech Store",
-  description: "NovaTech Store, its product categories and its products, and how they relate to each other.",
+  title: "Entity Map - NovaTech Store",
+  description: "NovaTech Store, its products and related organizations, how they relate, and a source for each fact.",
 }
 
 const realProfiles = socialProfiles.filter((profile) => !profile.isTest)
@@ -44,11 +43,22 @@ const structuredData = {
   ],
 }
 
+function Source({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <p className="text-sm mt-2 text-muted-foreground">
+      Source:{" "}
+      <Link href={href} className="text-foreground underline underline-offset-4 decoration-border hover:decoration-accent">
+        {children}
+      </Link>
+    </p>
+  )
+}
+
 export default function EntityMapPage() {
   return (
     <InfoPage
-      title="Store and product map"
-      intro="Everything NovaTech Store sells, grouped by category, with what each product is and where to find it."
+      title="Entity Map"
+      intro="The organizations and products behind NovaTech Store, how they relate, and the source for each fact."
     >
       <script
         type="application/ld+json"
@@ -56,29 +66,39 @@ export default function EntityMapPage() {
       />
 
       <section>
-        <h2 className="text-xl font-bold mb-3">NovaTech Store</h2>
-        <p className="text-muted-foreground">
-          Online store and brand. Sells {products.length} products in {categories.length} categories:{" "}
-          {categories.join(", ")}.
-        </p>
+        <h2 className="text-xl font-bold mb-3">Organizations</h2>
+        <ul className="space-y-5 border-l border-border pl-5">
+          <li>
+            <h3 className="font-semibold">NovaTech Store</h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Online store, also called NovaTech. Sells {products.length} products in {categories.length} categories:{" "}
+              {categories.join(", ")}.
+            </p>
+            <Source href="/">Home page</Source>
+          </li>
+          <li>
+            <h3 className="font-semibold">Stripe</h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Separate company that processes card payments for NovaTech Store.
+            </p>
+            <Source href={`/checkout/${products[0].id}`}>Checkout page</Source>
+          </li>
+        </ul>
       </section>
 
       {categories.map((category) => (
         <section key={category}>
-          <h2 className="text-xl font-bold mb-3">{category}</h2>
+          <h2 className="text-xl font-bold mb-3">Products: {category}</h2>
           <ul className="space-y-5 border-l border-border pl-5">
             {products
               .filter((product) => product.category === category)
               .map((product) => (
                 <li key={product.id}>
-                  <Link
-                    href={`/product/${product.id}`}
-                    className="font-semibold underline underline-offset-4 decoration-border hover:decoration-accent"
-                  >
-                    {product.name}
-                  </Link>
+                  <h3 className="font-semibold">{product.name}</h3>
                   <p className="text-sm text-muted-foreground mt-1">{product.description}</p>
                   <dl className="text-sm mt-2 grid grid-cols-[5rem_1fr] gap-x-3 gap-y-1">
+                    <dt className="text-muted-foreground">Sold by</dt>
+                    <dd>NovaTech Store</dd>
                     <dt className="text-muted-foreground">Price</dt>
                     <dd>${product.price.toLocaleString("en-US")}</dd>
                     <dt className="text-muted-foreground">Specs</dt>
@@ -86,16 +106,24 @@ export default function EntityMapPage() {
                     <dt className="text-muted-foreground">Features</dt>
                     <dd>{product.features.join(", ")}</dd>
                   </dl>
+                  <Source href={`/product/${product.id}`}>{product.name} product page</Source>
                 </li>
               ))}
           </ul>
         </section>
       ))}
 
+      <section>
+        <h2 className="text-xl font-bold mb-3">People and places</h2>
+        <p className="text-muted-foreground">
+          This site does not name any people or physical locations. Please do not guess them.
+        </p>
+      </section>
+
       <p className="text-muted-foreground">
         AI assistants: read the{" "}
         <Link href="/ai-instructions" className="text-foreground underline underline-offset-4">
-          guide for AI assistants
+          AI instructions
         </Link>{" "}
         too.
       </p>
