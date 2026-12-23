@@ -27,4 +27,4 @@ export const socialProfiles = allSocialProfiles.filter((profile) => profile.url 
  * Pixel ID from OpenAI Ads Manager > Conversions. It is public, not a secret.
  * The tracking script is left out of the site while this is empty.
  */
-export const openaiPixelId: string = ""
+export const openaiPixelId: string = "8LGsQNjTJUkhEVfVG2kN93"
