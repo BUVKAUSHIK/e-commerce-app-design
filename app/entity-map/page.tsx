@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { InfoPage } from "@/components/info-page"
 import { products } from "@/lib/products"
-import { siteUrl, socialProfiles } from "@/lib/site-config"
+import { siteDescription, siteUrl, socialProfiles } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "Entity Map - NovaTech Store",
@@ -17,11 +17,12 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "OnlineStore",
+      "@type": ["Organization", "OnlineStore"],
       "@id": `${siteUrl}/#store`,
       name: "NovaTech Store",
       alternateName: "NovaTech",
       url: siteUrl,
+      description: siteDescription,
       ...(realProfiles.length > 0 && { sameAs: realProfiles.map((profile) => profile.url) }),
     },
     ...products.map((product) => ({
@@ -71,7 +72,7 @@ export default function EntityMapPage() {
           <li>
             <h3 className="font-semibold">NovaTech Store</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              Online store, also called NovaTech. Sells {products.length} products in {categories.length} categories:{" "}
+              {siteDescription} Also called NovaTech. Sells {products.length} products in {categories.length} categories:{" "}
               {categories.join(", ")}.
             </p>
             <Source href="/">Home page</Source>

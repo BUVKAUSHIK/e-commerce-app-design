@@ -5,15 +5,15 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { PostHogProvider } from "@/components/posthog-provider"
 import { OpenAIPixel } from "@/components/openai-pixel"
+import { siteDescription } from "@/lib/site-config"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "NovaTech Store - Premium Tech Products",
-  description:
-    "Discover cutting-edge technology crafted for creators, developers, and visionaries. Shop laptops, audio, displays, and accessories.",
+  title: siteDescription,
+  description: siteDescription,
   generator: "v0.app",
   icons: {
     icon: [

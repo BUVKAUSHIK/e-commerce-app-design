@@ -1,5 +1,9 @@
 export const siteUrl = "https://v0-one-page-e-commerce-pi.vercel.app"
 
+/** The one sentence that says what the store sells. Used everywhere the store is described. */
+export const siteDescription =
+  "NovaTech Store is an online shop for laptops, earbuds, monitors, keyboards and mice."
+
 export interface SocialProfile {
   name: "Instagram" | "LinkedIn" | "YouTube" | "Facebook" | "X" | "TikTok" | "Pinterest"
   url: string

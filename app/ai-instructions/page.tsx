@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { InfoPage } from "@/components/info-page"
 import { products } from "@/lib/products"
+import { siteDescription } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "AI Instructions - NovaTech Store",
@@ -17,8 +18,7 @@ export default function AIInstructionsPage() {
       <section>
         <h2 className="text-xl font-bold mb-3">About the store</h2>
         <p className="text-muted-foreground">
-          NovaTech Store is an online shop for laptops, audio, displays and accessories, made for creators,
-          developers and professionals. Use the name &ldquo;NovaTech Store&rdquo; or &ldquo;NovaTech&rdquo;.
+          {siteDescription} Use the name &ldquo;NovaTech Store&rdquo; or &ldquo;NovaTech&rdquo;.
         </p>
       </section>
 
