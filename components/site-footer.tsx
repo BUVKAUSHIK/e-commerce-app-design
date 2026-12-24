@@ -47,11 +47,6 @@ export function SiteFooter() {
           <h2 className="text-sm font-semibold mb-1">Store information</h2>
           <ul className="flex flex-wrap gap-x-6">
             <li>
-              <Link href="/about" className={linkClass}>
-                About
-              </Link>
-            </li>
-            <li>
               <Link href="/ai-instructions" className={linkClass}>
                 AI Instructions
               </Link>

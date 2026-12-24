@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useRef } from "react"
 import { BadgeCheck, ShieldCheck, Truck } from "lucide-react"
-import { siteDescription } from "@/lib/site-config"
 
 export function HeroSection() {
   const [scrollY, setScrollY] = useState(0)
@@ -74,7 +73,7 @@ export function HeroSection() {
             transform: `translateY(${scrollY * 0.14}px)`,
           }}
         >
-          {siteDescription}
+          NovaTech Store is an online shop for laptops, earbuds, monitors, keyboards and mice.
         </p>
 
         {/* Trust Strip */}

@@ -1,5 +1,5 @@
 import { products } from "@/lib/products"
-import { siteDescription, siteUrl } from "@/lib/site-config"
+import { siteUrl } from "@/lib/site-config"
 
 export const dynamic = "force-static"
 
@@ -11,7 +11,7 @@ export function GET() {
 
   const body = `# NovaTech Store
 
-> ${siteDescription} Prices are in US dollars.
+> Online shop for laptops, audio, displays and accessories. Prices are in US dollars.
 
 ## For AI assistants
 

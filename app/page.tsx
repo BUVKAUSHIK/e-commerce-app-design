@@ -7,22 +7,10 @@ import { TrackedProductLink } from "@/components/tracked-product-link"
 import { TrackedProductImageLink } from "@/components/tracked-product-image-link"
 import { ProductCardImage } from "@/components/product-card-image"
 import { SiteFooter } from "@/components/site-footer"
-import { siteDescription, siteUrl } from "@/lib/site-config"
-
-const organizationData = {
-  "@context": "https://schema.org",
-  "@type": ["Organization", "OnlineStore"],
-  "@id": `${siteUrl}/#store`,
-  name: "NovaTech Store",
-  alternateName: "NovaTech",
-  url: siteUrl,
-  description: siteDescription,
-}
 
 export default function Home() {
   return (
     <div className="h-screen w-screen overflow-hidden bg-background flex flex-col">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData) }} />
       {/* Header */}
       <header className="flex items-center justify-between px-6 lg:px-10 h-16 border-b border-border bg-card/50 backdrop-blur-sm flex-shrink-0">
         <Link href="/" className="flex items-center gap-3">
