@@ -73,7 +73,7 @@ export function HeroSection() {
             transform: `translateY(${scrollY * 0.14}px)`,
           }}
         >
-          Discover cutting-edge technology crafted for creators, developers, and visionaries
+          NovaTech Store is an online shop for laptops, earbuds, monitors, keyboards and mice.
         </p>
 
         {/* Trust Strip */}

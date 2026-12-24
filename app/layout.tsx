@@ -11,9 +11,9 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "NovaTech Store - Premium Tech Products",
+  title: "NovaTech Store is an online shop for laptops, earbuds, monitors, keyboards and mice.",
   description:
-    "Discover cutting-edge technology crafted for creators, developers, and visionaries. Shop laptops, audio, displays, and accessories.",
+    "NovaTech Store is an online shop for laptops, earbuds, monitors, keyboards and mice.",
   generator: "v0.app",
   icons: {
     icon: [
