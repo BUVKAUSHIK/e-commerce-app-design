@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { Search, X } from "lucide-react"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
@@ -57,9 +58,12 @@ export function ProductCatalog() {
   const [sort, setSort] = useState("category")
   const [ready, setReady] = useState(false)
 
-  // The server always renders every product. The address is read afterwards, so shared links and Back keep their filters.
-  useEffect(() => {
+  const lastWritten = useRef<string | null>(null)
+
+  const readAddress = useCallback(() => {
     const params = new URLSearchParams(window.location.search)
+    // Skip our own updates, so typing is never overwritten by an older address.
+    if (params.toString() === lastWritten.current) return
     setCategory(categories.find((item) => item === params.get("category")) ?? null)
     setSelectedBrands(params.getAll("brand").filter((item) => brands.includes(item)))
     setSelectedPrices(params.getAll("price").filter((item) => priceRanges.some((range) => range.id === item)))
@@ -79,6 +83,7 @@ export function ProductCatalog() {
     if (query.trim()) params.set("q", query.trim())
     if (sort !== "category") params.set("sort", sort)
     const search = params.toString()
+    lastWritten.current = search
     window.history.replaceState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`)
   }, [ready, category, selectedBrands, selectedPrices, query, sort])
 
@@ -147,6 +152,9 @@ export function ProductCatalog() {
 
   return (
     <section id="catalog" aria-labelledby="catalog-title" className="px-6 lg:px-10 py-10">
+      <Suspense>
+        <AddressWatcher onChange={readAddress} />
+      </Suspense>
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-6">
           <h2 id="catalog-title" className="text-2xl font-bold">
@@ -251,6 +259,13 @@ export function ProductCatalog() {
       </div>
     </section>
   )
+}
+
+/** Kept apart in its own Suspense boundary, so the page's HTML still includes every product. */
+function AddressWatcher({ onChange }: { onChange: () => void }) {
+  const searchParams = useSearchParams()
+  useEffect(onChange, [searchParams, onChange])
+  return null
 }
 
 interface FilterGroupProps {
