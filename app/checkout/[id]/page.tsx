@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, CreditCard, Lock, ShieldCheck } from "lucide-react"
-import { products } from "@/lib/products"
+import { formatPrice, fullName, products } from "@/lib/products"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -21,7 +21,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   }
 
   const subtotal = product.price
-  const tax = Math.round(subtotal * 0.08)
+  const tax = Math.round(subtotal * 8) / 100
   const total = subtotal + tax
 
   return (
@@ -153,7 +153,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
               </div>
 
               {/* Discount & Submit */}
-              <CheckoutForm productId={product.id} productName={product.name} total={total} />
+              <CheckoutForm productId={product.id} productName={fullName(product)} total={total} />
             </div>
 
             {/* Order Summary */}
@@ -163,13 +163,13 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
 
                 {/* Product */}
                 <div className="flex gap-4 pb-4 border-b border-border">
-                  <div className="relative w-20 h-20 rounded-lg overflow-hidden bg-muted flex-shrink-0">
-                    <ProductCardImage src={product.images[0] || "/placeholder.svg"} alt={product.name} className="object-cover" />
+                  <div className="relative w-20 h-20 rounded-lg overflow-hidden bg-white flex-shrink-0">
+                    <ProductCardImage src={product.images[0] || "/placeholder.svg"} alt={fullName(product)} className="object-contain p-1.5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold truncate">{product.name}</h3>
+                    <h3 className="font-semibold truncate">{fullName(product)}</h3>
                     <p className="text-sm text-muted-foreground truncate">{product.description}</p>
-                    <div className="text-accent font-bold mt-1">${product.price.toLocaleString()}</div>
+                    <div className="text-accent font-bold mt-1">{formatPrice(product.price)}</div>
                   </div>
                 </div>
 
@@ -177,7 +177,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
                 <div className="space-y-3 py-4 border-b border-border">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Subtotal</span>
-                    <span>${subtotal.toLocaleString()}</span>
+                    <span>{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Shipping</span>
@@ -185,14 +185,14 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Tax (8%)</span>
-                    <span>${tax.toLocaleString()}</span>
+                    <span>{formatPrice(tax)}</span>
                   </div>
                 </div>
 
                 {/* Total */}
                 <div className="flex justify-between pt-4">
                   <span className="font-bold text-lg">Total</span>
-                  <span className="font-bold text-lg text-accent">${total.toLocaleString()}</span>
+                  <span className="font-bold text-lg text-accent">{formatPrice(total)}</span>
                 </div>
 
                 {/* Trust Badges */}

@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils"
 interface ProductImageGalleryProps {
   images: string[]
   productName: string
-  category: string
+  mainFillsTile?: boolean
 }
 
-export function ProductImageGallery({ images, productName, category }: ProductImageGalleryProps) {
+export function ProductImageGallery({ images, productName, mainFillsTile }: ProductImageGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [failedImages, setFailedImages] = useState<Set<number>>(new Set())
 
@@ -30,17 +30,16 @@ export function ProductImageGallery({ images, productName, category }: ProductIm
   return (
     <div className="space-y-4">
       {/* Main Image */}
-      <div className="relative aspect-square rounded-xl overflow-hidden bg-card border border-border">
+      <div className="relative aspect-square rounded-xl overflow-hidden bg-white border border-border">
         <Image
           src={getImageSrc(selectedIndex)}
           alt={`${productName} - View ${selectedIndex + 1}`}
           fill
-          className="object-cover transition-opacity duration-300"
+          fetchPriority="high"
+          loading="eager"
+          className={mainFillsTile && selectedIndex === 0 ? "object-cover" : "object-contain p-6"}
           onError={() => handleImageError(selectedIndex)}
         />
-        <div className="absolute top-4 left-4 bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-bold">
-          {category}
-        </div>
       </div>
 
       {/* Thumbnail Strip */}
@@ -51,7 +50,7 @@ export function ProductImageGallery({ images, productName, category }: ProductIm
               key={index}
               onClick={() => setSelectedIndex(index)}
               className={cn(
-                "relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border-2 transition-all duration-200",
+                "relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden bg-white border-2 transition-all duration-200",
                 selectedIndex === index
                   ? "border-accent ring-2 ring-accent/30"
                   : "border-border hover:border-muted-foreground"
@@ -62,7 +61,9 @@ export function ProductImageGallery({ images, productName, category }: ProductIm
                 src={getImageSrc(index)}
                 alt={`${productName} thumbnail ${index + 1}`}
                 fill
-                className="object-cover"
+                loading="lazy"
+                fetchPriority="low"
+                className="object-contain p-1"
                 onError={() => handleImageError(index)}
               />
             </button>

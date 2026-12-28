@@ -7,18 +7,20 @@ interface ProductCardImageProps {
   src: string
   alt: string
   className?: string
+  eager?: boolean
 }
 
-export function ProductCardImage({ src, alt, className }: ProductCardImageProps) {
-  const [imageSrc, setImageSrc] = useState(src)
+export function ProductCardImage({ src, alt, className, eager }: ProductCardImageProps) {
+  const [failed, setFailed] = useState(false)
 
   return (
     <Image
-      src={imageSrc}
+      src={failed ? "/placeholder.svg" : src}
       alt={alt}
       fill
+      loading={eager ? "eager" : "lazy"}
       className={className}
-      onError={() => setImageSrc("/placeholder.svg")}
+      onError={() => setFailed(true)}
     />
   )
 }

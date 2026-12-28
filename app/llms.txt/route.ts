@@ -1,4 +1,4 @@
-import { products } from "@/lib/products"
+import { brands, formatPrice, fullName, products } from "@/lib/products"
 import { siteUrl } from "@/lib/site-config"
 
 export const dynamic = "force-static"
@@ -6,12 +6,12 @@ export const dynamic = "force-static"
 export function GET() {
   const productLines = products.map(
     (product) =>
-      `- [${product.name}](${siteUrl}/product/${product.id}): ${product.description}. $${product.price.toLocaleString("en-US")}.`,
+      `- [${fullName(product)}](${siteUrl}/product/${product.id}): ${product.description}. ${formatPrice(product.price)}.`,
   )
 
   const body = `# NovaTech Store
 
-> Online shop for laptops, audio, displays and accessories. Prices are in US dollars.
+> Online shop for laptops, earbuds, monitors, keyboards and mice from ${brands.join(", ")}. Prices are in US dollars.
 
 ## For AI assistants
 

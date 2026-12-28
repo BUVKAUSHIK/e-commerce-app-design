@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { InfoPage } from "@/components/info-page"
-import { products } from "@/lib/products"
+import { brands, categories, formatPrice, fullName, products } from "@/lib/products"
 import { siteUrl, socialProfiles } from "@/lib/site-config"
 
 export const metadata: Metadata = {
@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 }
 
 const realProfiles = socialProfiles.filter((profile) => !profile.isTest)
-const categories = [...new Set(products.map((product) => product.category))]
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -27,11 +26,12 @@ const structuredData = {
     ...products.map((product) => ({
       "@type": "Product",
       "@id": `${siteUrl}/product/${product.id}#product`,
-      name: product.name,
+      name: fullName(product),
+      ...(product.model && { mpn: product.model }),
       description: product.description,
       category: product.category,
       image: product.images.map((image) => `${siteUrl}${image}`),
-      brand: { "@type": "Brand", name: "NovaTech" },
+      brand: { "@type": "Brand", name: product.brand },
       offers: {
         "@type": "Offer",
         url: `${siteUrl}/product/${product.id}`,
@@ -77,6 +77,13 @@ export default function EntityMapPage() {
             <Source href="/">Home page</Source>
           </li>
           <li>
+            <h3 className="font-semibold">Product makers</h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Separate companies that make the products: {brands.join(", ")}. NovaTech Store is not affiliated with them.
+            </p>
+            <Source href="/">Home page</Source>
+          </li>
+          <li>
             <h3 className="font-semibold">Stripe</h3>
             <p className="text-sm text-muted-foreground mt-1">
               Separate company that processes card payments for NovaTech Store.
@@ -94,19 +101,21 @@ export default function EntityMapPage() {
               .filter((product) => product.category === category)
               .map((product) => (
                 <li key={product.id}>
-                  <h3 className="font-semibold">{product.name}</h3>
+                  <h3 className="font-semibold">{fullName(product)}</h3>
                   <p className="text-sm text-muted-foreground mt-1">{product.description}</p>
                   <dl className="text-sm mt-2 grid grid-cols-[5rem_1fr] gap-x-3 gap-y-1">
+                    <dt className="text-muted-foreground">Made by</dt>
+                    <dd>{product.brand}</dd>
                     <dt className="text-muted-foreground">Sold by</dt>
                     <dd>NovaTech Store</dd>
                     <dt className="text-muted-foreground">Price</dt>
-                    <dd>${product.price.toLocaleString("en-US")}</dd>
+                    <dd>{formatPrice(product.price)}</dd>
                     <dt className="text-muted-foreground">Specs</dt>
                     <dd>{product.specs.join(", ")}</dd>
                     <dt className="text-muted-foreground">Features</dt>
-                    <dd>{product.features.join(", ")}</dd>
+                    <dd>{product.highlights.map((highlight) => highlight.title).join(", ")}</dd>
                   </dl>
-                  <Source href={`/product/${product.id}`}>{product.name} product page</Source>
+                  <Source href={`/product/${product.id}`}>{fullName(product)} product page</Source>
                 </li>
               ))}
           </ul>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { InfoPage } from "@/components/info-page"
-import { products } from "@/lib/products"
+import { formatPrice, fullName, products } from "@/lib/products"
 
 export const metadata: Metadata = {
   title: "AI Instructions - NovaTech Store",
@@ -17,8 +17,8 @@ export default function AIInstructionsPage() {
       <section>
         <h2 className="text-xl font-bold mb-3">About the store</h2>
         <p className="text-muted-foreground">
-          NovaTech Store is an online shop for laptops, audio, displays and accessories, made for creators,
-          developers and professionals. Use the name &ldquo;NovaTech Store&rdquo; or &ldquo;NovaTech&rdquo;.
+          NovaTech Store is an online shop for laptops, earbuds, monitors, keyboards and mice. It sells products from
+          other makers and is not affiliated with them. Use the name &ldquo;NovaTech Store&rdquo; or &ldquo;NovaTech&rdquo;.
         </p>
       </section>
 
@@ -35,9 +35,9 @@ export default function AIInstructionsPage() {
                   href={`/product/${product.id}`}
                   className="font-semibold underline underline-offset-4 decoration-border hover:decoration-accent"
                 >
-                  {product.name}
+                  {fullName(product)}
                 </Link>
-                <span className="font-semibold text-accent">${product.price.toLocaleString("en-US")}</span>
+                <span className="font-semibold text-accent">{formatPrice(product.price)}</span>
               </div>
               <p className="text-sm text-muted-foreground mt-1">
                 {product.description}. {product.specs.join(", ")}.

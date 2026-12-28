@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react"
 import { BadgeCheck, ShieldCheck, Truck } from "lucide-react"
+import { brands, categories, products } from "@/lib/products"
 
 export function HeroSection() {
   const [scrollY, setScrollY] = useState(0)
@@ -90,7 +91,7 @@ export function HeroSection() {
           </div>
           <div className="flex items-center justify-center gap-2 rounded-lg border border-border bg-card/60 px-3 py-2 text-sm">
             <BadgeCheck className="h-4 w-4 text-accent" />
-            <span>4.9/5 verified buyer reviews</span>
+            <span>Prices and specs from the makers</span>
           </div>
           <div className="flex items-center justify-center gap-2 rounded-lg border border-border bg-card/60 px-3 py-2 text-sm">
             <Truck className="h-4 w-4 text-accent" />
@@ -107,18 +108,18 @@ export function HeroSection() {
           }}
         >
           <div className="text-center">
-            <div className="text-2xl lg:text-3xl font-bold text-accent">2M+</div>
-            <div className="text-xs text-muted-foreground mt-1">Verified Buyers</div>
+            <div className="text-2xl lg:text-3xl font-bold text-accent">{products.length}</div>
+            <div className="text-xs text-muted-foreground mt-1">Products</div>
           </div>
           <div className="w-px h-10 bg-border" />
           <div className="text-center">
-            <div className="text-2xl lg:text-3xl font-bold text-accent">50+</div>
-            <div className="text-xs text-muted-foreground mt-1">Global Delivery</div>
+            <div className="text-2xl lg:text-3xl font-bold text-accent">{brands.length}</div>
+            <div className="text-xs text-muted-foreground mt-1">Brands</div>
           </div>
           <div className="w-px h-10 bg-border" />
           <div className="text-center">
-            <div className="text-2xl lg:text-3xl font-bold text-accent">99%</div>
-            <div className="text-xs text-muted-foreground mt-1">Satisfaction Rate</div>
+            <div className="text-2xl lg:text-3xl font-bold text-accent">{categories.length}</div>
+            <div className="text-xs text-muted-foreground mt-1">Categories</div>
           </div>
         </div>
       </div>
