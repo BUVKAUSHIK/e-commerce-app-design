@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Loader2, Tag, Check } from "lucide-react"
+import { formatPrice } from "@/lib/products"
 import {
   trackCheckoutButtonVariantExposed,
   trackCheckoutInitiated,
@@ -159,7 +160,7 @@ export function CheckoutForm({ productId, productName, total }: CheckoutFormProp
           }`}
           onClick={handleCheckout}
           disabled={isLoading}
-          aria-label={`Order total $${total.toLocaleString()}`}
+          aria-label={`Order total ${formatPrice(total)}`}
         >
           {isLoading ? (
             <>

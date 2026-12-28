@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Facebook, Instagram, Linkedin, Music2, Pin, Twitter, Youtube } from "lucide-react"
+import { catalogChecked } from "@/lib/products"
 import { socialProfiles } from "@/lib/site-config"
 
 const socialIcons = {
@@ -59,6 +60,10 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
+      <p className="max-w-7xl mx-auto mt-6 text-xs text-muted-foreground">
+        Product names, logos and photos belong to their makers. NovaTech Store is not affiliated with them. Prices and
+        specifications come from the makers&rsquo; own pages, checked {catalogChecked}, and can change.
+      </p>
     </footer>
   )
 }

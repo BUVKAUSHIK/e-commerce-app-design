@@ -1,6 +1,6 @@
 import "server-only"
 import Stripe from "stripe"
-import { products } from "@/lib/products"
+import { fullName, products } from "@/lib/products"
 
 export interface PaidOrder {
   id: string
@@ -35,7 +35,7 @@ export async function getPaidOrder(sessionId?: string): Promise<PaidOrder | null
       amount: session.amount_total,
       currency: session.currency.toUpperCase(),
       productId: product.id,
-      productName: product.name,
+      productName: fullName(product),
     }
   } catch (error) {
     console.error("Could not look up the order for tracking:", error)

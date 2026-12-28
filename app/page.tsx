@@ -1,11 +1,7 @@
 import Link from "next/link"
-import { ShoppingBag, Search, ShieldCheck, RotateCcw, Headphones, BadgeCheck, Star } from "lucide-react"
-import { products } from "@/lib/products"
-import { Button } from "@/components/ui/button"
+import { ShoppingBag, Search, ShieldCheck, RotateCcw, Headphones } from "lucide-react"
 import { HeroSection } from "@/components/hero-section"
-import { TrackedProductLink } from "@/components/tracked-product-link"
-import { TrackedProductImageLink } from "@/components/tracked-product-image-link"
-import { ProductCardImage } from "@/components/product-card-image"
+import { ProductCatalog } from "@/components/product-catalog"
 import { SiteFooter } from "@/components/site-footer"
 
 export default function Home() {
@@ -22,9 +18,9 @@ export default function Home() {
         </Link>
 
         <div className="flex items-center gap-4">
-          <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
+          <a href="#catalog-search" aria-label="Search products" className="p-2 hover:bg-secondary rounded-lg transition-colors">
             <Search className="h-5 w-5" />
-          </button>
+          </a>
           <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
             <ShoppingBag className="h-5 w-5" />
           </button>
@@ -63,89 +59,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Products Grid */}
-        <section className="px-6 lg:px-10 py-10">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h2 className="text-2xl font-bold">Featured Products</h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Best-selling picks trusted by creators and professionals
-                </p>
-              </div>
-              <Button variant="ghost" size="sm" className="text-accent">
-                View All
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {products.map((product) => (
-                <div
-                  key={product.id}
-                  className="group relative bg-card border border-border rounded-xl overflow-hidden hover:border-accent/60 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300"
-                >
-                  <TrackedProductImageLink
-                    href={`/product/${product.id}`}
-                    productId={product.id}
-                    productName={product.name}
-                  >
-                    <div className="aspect-[4/3] relative overflow-hidden bg-muted">
-                      <ProductCardImage
-                        src={product.images[0] || "/placeholder.svg"}
-                        alt={product.name}
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute top-2 left-2 bg-background/85 backdrop-blur-sm text-xs px-2 py-1 rounded-full border border-border flex items-center gap-1">
-                        <BadgeCheck className="h-3 w-3 text-accent" />
-                        Official Warranty
-                      </div>
-                      <div className="absolute top-2 right-2 bg-accent text-accent-foreground px-2 py-1 rounded text-xs font-bold">
-                        ${product.price.toLocaleString()}
-                      </div>
-                    </div>
-                  </TrackedProductImageLink>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded-full">
-                        {product.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                        <Star className="h-3.5 w-3.5 text-accent fill-accent" />
-                        4.9 (1.2k)
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-lg leading-tight mb-2">{product.name}</h3>
-                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2 min-h-10">{product.description}</p>
-
-                    <div className="flex flex-wrap gap-2 mb-5">
-                      {product.specs.slice(0, 3).map((spec) => (
-                        <span
-                          key={spec}
-                          className="text-[11px] bg-muted text-muted-foreground px-2 py-1 rounded-full border border-border/70"
-                        >
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="space-y-2">
-                      <TrackedProductLink
-                        href={`/product/${product.id}`}
-                        productId={product.id}
-                        productName={product.name}
-                      />
-                      <Link
-                        href={`/product/${product.id}`}
-                        className="block text-center text-sm text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        See key specs and buyer reviews
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProductCatalog />
 
         <SiteFooter />
       </main>

@@ -1,24 +1,21 @@
 "use client"
 
+import type React from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { trackClickedProduct } from "@/lib/analytics"
 
 interface TrackedProductLinkProps {
   href: string
   productId: string
   productName: string
+  className?: string
+  children: React.ReactNode
 }
 
-export function TrackedProductLink({ href, productId, productName }: TrackedProductLinkProps) {
+export function TrackedProductLink({ href, productId, productName, className, children }: TrackedProductLinkProps) {
   return (
-    <Link
-      href={href}
-      onClick={() => {
-        trackClickedProduct(productId, productName)
-      }}
-    >
-      <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">View Details</Button>
+    <Link href={href} className={className} onClick={() => trackClickedProduct(productId, productName)}>
+      {children}
     </Link>
   )
 }

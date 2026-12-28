@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
-import { products } from "@/lib/products"
+import { fullName, products } from "@/lib/products"
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: "2026-01-28.clover",
@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
           price_data: {
             currency: "usd",
             product_data: {
-              name: product.name,
+              name: fullName(product),
               description: product.description,
               images: product.images[0] ? [`${origin}${product.images[0]}`] : [],
             },
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       cancel_url: `${origin}/checkout/${productId}?status=cancelled`,
       metadata: {
         productId: product.id,
-        productName: product.name,
+        productName: fullName(product),
         ...(discountPercent > 0 && {
           discountCode: discountCode,
           discountPercent: `${discountPercent * 100}%`,
